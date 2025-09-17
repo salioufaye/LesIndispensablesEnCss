@@ -1,0 +1,61 @@
+/* Centrer un element horizontalement */
+/* si l'element est en block */
+titre{
+    text-align: center;
+}
+.boite{
+    margin: 0 auto;
+    display: block; /* si jamais il n'est pas en block de base (img, span, button)*/
+}
+/***************************** LE FLEX *********************************************/
+
+/* center un element dans sa boite (enfant unique) */
+.parent-de-l-element{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* repartir equitablement sur la meme ligne plusieurs elements dans une page */
+
+.parent-de-plusieurs-enfants{
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+}
+
+/***************************** LE GRID *********************************************/
+
+/* repartir precisement des elements dans la largeur avec des tailles differentes */
+.parent-de-3-elements{
+    display: grid;
+    grid-template-columns: 25% 55% 20%;
+}
+
+/* creer des grilles complexes */
+.parent-des-elements{
+    display: grid;
+    grid-template-columns: 100px 1fr 1fr; /* un element avec 3 colonnes*/
+    grid-template-rows: 1fr 1fr 300px; /* le nombre de lignes de lignes (3)*/
+    /* maintenent on dessine l'element */
+    grid-template-areas: 
+    "header header header"
+    "side main main"
+    "side footer footer";
+}
+.enfant1{
+    grid-area: header;
+}
+
+/***************************** LA POSITION ABSOLUTE ******************************/
+
+/* centrer parfaitement un element */
+.parent{
+    position: relative;
+}
+.enfant{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(50% 50%);
+}
